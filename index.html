@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pennywise — Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#top" class="brand" aria-label="Pennywise Home">
+        <span class="brand-icon">$</span>
+        <span class="brand-text">Penny<span class="brand-accent">wise</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#summary">Summary</a>
+        <a href="#add-transaction">Add</a>
+        <a href="#history">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero / Page Header -->
+    <section class="page-header">
+      <h1>Income &amp; Expense Tracker</h1>
+      <p>Track your daily cash flow, monitor your balance, and stay on top of your budget.</p>
+    </section>
+
+    <!-- Summary Cards -->
+    <section id="summary" class="summary-grid" aria-label="Financial Summary">
+      <article class="card summary-card">
+        <span class="card-label">Total Income</span>
+        <p id="total-income" class="card-value income-text">$0.00</p>
+      </article>
+
+      <article class="card summary-card">
+        <span class="card-label">Total Expenses</span>
+        <p id="total-expenses" class="card-value expense-text">$0.00</p>
+      </article>
+
+      <article class="card summary-card">
+        <span class="card-label">Current Balance</span>
+        <p id="current-balance" class="card-value balance-text">$0.00</p>
+      </article>
+    </section>
+
+    <!-- Main Workspace: Form + Transaction History -->
+    <section class="workspace-grid">
+      <!-- Add / Edit Transaction Form -->
+      <article id="add-transaction" class="card form-card">
+        <h2 id="form-title">Add Transaction</h2>
+
+        <form id="transaction-form" novalidate>
+          <div id="form-error" class="error-banner" role="alert" hidden></div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <input
+              type="text"
+              id="description"
+              placeholder="e.g., Monthly Salary, Groceries"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount ($)</label>
+              <input
+                type="number"
+                id="amount"
+                placeholder="0.00"
+                step="0.01"
+                min="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Food & Dining">Food &amp; Dining</option>
+                <option value="Housing">Housing</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Add Transaction
+            </button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-secondary" hidden>
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Transaction History -->
+      <article id="history" class="card history-card">
+        <div class="history-header">
+          <h2>Transaction History</h2>
+
+          <div class="filter-group" role="group" aria-label="Filter transactions">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="income">Income</button>
+            <button type="button" class="filter-btn" data-filter="expense">Expenses</button>
+          </div>
+        </div>
+
+        <ul id="transaction-list" class="transaction-list"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No transactions yet</p>
+          <p class="empty-subtitle">Add your first income or expense using the form.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Pennywise &mdash; Personal Income &amp; Expense Tracker (Milestone Project 1)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
