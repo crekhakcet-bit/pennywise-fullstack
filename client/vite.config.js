@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  base: '/pennywise-income-expense-tracker/',
+  base: '/pennywise-fullstack/',
   plugins: [react(), tailwindcss()],
 });
